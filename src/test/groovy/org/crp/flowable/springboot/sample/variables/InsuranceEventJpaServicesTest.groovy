@@ -14,7 +14,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.mock.mockito.MockBean
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 
 import static org.crp.flowable.assertions.CrpFlowableAssertions.assertThat
 import static org.mockito.Mockito.times
@@ -33,7 +33,7 @@ class InsuranceEventJpaServicesTest {
     @Autowired
     InsuranceEventRepository insuranceEventRepository
 
-    @MockBean
+    @MockitoBean
     MoneyService moneyService
 
     @BeforeEach
@@ -56,15 +56,15 @@ class InsuranceEventJpaServicesTest {
     @Transactional
     void 'remove entities'() {
         insuranceEventRepository.deleteAll()
-        contractRepository.deleteAll()
-        accountRepository.deleteAll()
+		contractRepository.deleteAll()
+		accountRepository.deleteAll()
     }
 
     @Test
     void 'end to end with jpa object and services'() {
         ProcessInstance insuranceEventProcess = runtimeService.createProcessInstanceBuilder()
                 .processDefinitionKey("P004-jpaServicesProcessInsuranceEvent")
-                .transientVariables('input': ['contractId':'testContractId',
+                .transientVariables(['contractId':'testContractId',
                     'requestedAmount': 10, 
                     'eventDescription': 'I broke my leg.'])
                 .start()

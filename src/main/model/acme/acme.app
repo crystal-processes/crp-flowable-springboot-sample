@@ -13,11 +13,15 @@
     "design": {
       "childModels": [
         {
-          "key": "P005-aiMessageInputHandler",
+          "key": "A001-migration",
           "type": "bpmn"
         },
         {
-          "key": "P004-jpaServicesProcessInsuranceEvent",
+          "key": "P030-processInsuranceEvent",
+          "type": "bpmn"
+        },
+        {
+          "key": "P004-jpaServiceProcessInsuranceEvent",
           "type": "bpmn"
         },
         {

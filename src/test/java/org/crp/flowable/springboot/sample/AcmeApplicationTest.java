@@ -16,7 +16,7 @@ import java.lang.annotation.*;
 @Inherited
 @ExtendWith({SpringExtension.class, FlowableSpringExtension.class})
 @SpringBootTest(classes={AcmeApplication.class}, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Import(TestAcmeApplicationConfiguration.class)
+@Import(AcmeApplicationTestConfiguration.class)
 @ActiveProfiles("test")
 public @interface AcmeApplicationTest {
 }
