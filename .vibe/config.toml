@@ -1,5 +1,8 @@
 file_watcher_for_autocomplete = false
 system_prompt_id = "crp-flowable-developer"
+applied_migrations = [
+    "bash_read_only_defaults_v1",
+]
 
 [[mcp_servers]]
 name = "crp-flowable-mcp"
@@ -11,37 +14,53 @@ Authorization = "Basic YWRtaW46dGVzdA=="
 
 [tools.read_file]
 allowlist = [
-    "/mnt/windows/Users/mgrof/crp/crp-flowable-ex/*",
+    "../crp-flowable-ex/*",
 ]
 
 [tools.bash]
 allowlist = [
     "./mvnw",
-    "/home/martin/.m2/repository/io/github/crystal-processes/crp-flowable-ai/0.0.11-SNAPSHOT/*",
-    "/home/martin/.m2/repository/io/github/crystal-processes/crp-flowable-assert/0.0.11-SNAPSHOT/*",
-    "/home/martin/.m2/repository/io/github/crystal-processes/crp-flowable-ex-bom/0.0.11-SNAPSHOT/*",
-    "/home/martin/.m2/repository/io/github/crystal-processes/crp-flowable-ex/*",
-    "/home/martin/.m2/repository/io/github/crystal-processes/crp-flowable-shell/0.0.11-SNAPSHOT/*",
-    "/home/martin/.m2/repository/org/springframework/boot/spring-boot-starter-parent/*",
-    "/mnt/windows/Users/mgrof/crp/crp-flowable-ex/*",
+    "basename",
     "cat",
     "cd",
+    "comm",
     "curl",
+    "cut",
+    "date",
+    "diff",
+    "dirname",
+    "du",
     "echo",
+    "file",
+    "find",
+    "fmt",
+    "fold",
     "grep",
     "head",
+    "join",
+    "less",
     "ls",
+    "md5sum",
+    "more",
+    "nl",
+    "od",
+    "paste",
+    "pwd",
     "python3",
+    "readlink",
+    "sha1sum",
+    "sha256sum",
+    "shasum",
     "sort",
     "stat",
+    "sum",
+    "tac",
     "tail",
+    "tr",
+    "uname",
+    "uniq",
     "wc",
     "which",
     "xmllint",
 ]
 
-[tools.search_replace]
-permission = "always"
-allowlist = [
-    "/mnt/windows/Users/mgrof/crp/crp-flowable-ex/crp-flowable-shell/*",
-]

@@ -1,9 +1,9 @@
 package org.crp.flowable.springboot.sample.services.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import jakarta.mail.Address;
 import org.flowable.engine.RuntimeService;
 import org.flowable.engine.runtime.ProcessInstance;
@@ -34,18 +34,13 @@ public class StartProcessMessageHandler implements MessageHandler {
     @Override
     public void handleMessage(Message<?> message) throws MessagingException {
         LOG.debug("A new message starts a process {}", processDefinitionKey);
-        try {
-            ProcessInstance processInstance = runtimeService.createProcessInstanceBuilder().processDefinitionKey(processDefinitionKey)
-                    .variable(inputVariableName, convertToJson(message))
-                    .start();
-            LOG.debug("The process {} was started with id {}", processDefinitionKey, processInstance.getId());
-        } catch (IOException e) {
-            LOG.error("Unable to parse message {}.", message.getHeaders().get("id"));
-            throw new RuntimeException("Unable to parse message.", e);
-        }
-    }
+		ProcessInstance processInstance = runtimeService.createProcessInstanceBuilder().processDefinitionKey(processDefinitionKey)
+				.variable(inputVariableName, convertToJson(message))
+				.start();
+		LOG.debug("The process {} was started with id {}", processDefinitionKey, processInstance.getId());
+	}
 
-    private ObjectNode convertToJson(Message<?> message) throws JsonProcessingException {
+    private ObjectNode convertToJson(Message<?> message) throws JacksonException {
         ObjectNode jsonMessage = objectMapper.createObjectNode();
         try {
             jsonMessage.put("body", ((jakarta.mail.Message) message.getPayload()).getContent().toString());

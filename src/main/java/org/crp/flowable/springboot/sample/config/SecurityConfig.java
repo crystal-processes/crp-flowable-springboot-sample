@@ -1,8 +1,9 @@
 package org.crp.flowable.springboot.sample.config;
 
+import java.util.Arrays;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,12 +11,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-import java.util.Arrays;
 
 /**
  * Spring Security Configuration using Flowable's native authentication.
@@ -35,19 +33,9 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/index.html")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/health")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/login")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/login?*")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/static/**")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/assets/**")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/*.js")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/*.css")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/*.svg")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/*.ico")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/*.json")).permitAll()
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/mcp")).permitAll()
+                .requestMatchers("/",
+                "/index.html",
+                "/health", "/login", "/login?*", "/static/**", "/assets/**","/*.js","/*.css", "/*.svg", "/*.ico", "/*.json", "/mcp").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form

@@ -1,6 +1,6 @@
 package org.crp.flowable.springboot.sample;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.crp.flowable.ai.outputConverter.JsonOutputConverter;
 import org.crp.flowable.springboot.sample.services.impl.StartProcessMessageHandler;
 import org.flowable.engine.RuntimeService;
@@ -29,12 +29,6 @@ public class AcmeAiConfiguration {
     StartProcessMessageHandler startProcessMessageHandler(RuntimeService runtimeService, ObjectMapper objectMapper) {
         return new StartProcessMessageHandler("P005-aiMessageInputHandler", "message",
                 runtimeService, objectMapper);
-    }
-
-    @ConditionalOnMissingBean
-    @Bean
-    ChatClient chatClient(ChatClient.Builder builder) {
-        return builder.build();
     }
 
     @ConditionalOnMissingBean
