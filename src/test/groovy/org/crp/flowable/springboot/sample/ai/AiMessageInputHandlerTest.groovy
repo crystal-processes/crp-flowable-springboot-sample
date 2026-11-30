@@ -6,7 +6,6 @@ import com.icegreen.greenmail.configuration.GreenMailConfiguration
 import com.icegreen.greenmail.junit5.GreenMailExtension
 import com.icegreen.greenmail.util.GreenMailUtil
 import com.icegreen.greenmail.util.ServerSetupTest
-import jline.internal.Urls
 import org.awaitility.Awaitility
 import org.crp.flowable.springboot.sample.AcmeApplicationTest
 import org.crp.flowable.springboot.sample.entities.jpa.AccountEntity

@@ -16,6 +16,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
@@ -32,6 +33,7 @@ public class RestApiApplicationTest {
     private int serverPort;
 
     @Test
+    @WithMockUser("admin")
     public void testRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/process-api/repository/process-definitions";
 
@@ -52,6 +54,7 @@ public class RestApiApplicationTest {
     }
 
     @Test
+    @WithMockUser("admin")
     public void testCmmnRestApiIntegrationNotFound() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/cmmn-api/cmmn-repository/case-definitions/does-not-exist";
 
@@ -69,6 +72,7 @@ public class RestApiApplicationTest {
     }
 
     @Test
+    @WithMockUser("admin")
     public void testDmnRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/dmn-api/dmn-repository/deployments";
 
@@ -84,7 +88,9 @@ public class RestApiApplicationTest {
             .isEmpty();
         assertThat(deployments.getTotal()).isZero();
     }
+
     @Test
+    @WithMockUser("admin")
     public void testIdmRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/idm-api/groups";
 
