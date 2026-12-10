@@ -1,5 +1,6 @@
 package org.crp.flowable.springboot.sample;
 
+import org.jspecify.annotations.NonNull;
 import tools.jackson.databind.JsonNode;
 import org.flowable.common.rest.api.DataResponse;
 import org.flowable.dmn.rest.service.api.repository.DmnDeploymentResponse;
@@ -16,6 +17,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
@@ -35,14 +37,15 @@ public class RestApiApplicationTest {
     public void testRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/process-api/repository/process-definitions";
 
-        ResponseEntity<DataResponse<ProcessDefinitionResponse>> response = restTemplate
-            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<DataResponse<ProcessDefinitionResponse>>() {});
+        ResponseEntity<DataResponse<ProcessDefinitionResponse>> response = templateWithBasicAuth()
+            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+			});
 
         assertThat(response.getStatusCode())
             .as("Status code")
             .isEqualTo(HttpStatus.OK);
         DataResponse<ProcessDefinitionResponse> processDefinitions = response.getBody();
-        assertThat(processDefinitions).extracting(DataResponse::getTotal).isEqualTo(6L);
+        assertThat(processDefinitions).extracting(DataResponse::getTotal).isEqualTo(7L);
         assert processDefinitions != null;
         assertThat(processDefinitions.getData()).as("Deployed process definitions must contain exactly one Hello World process")
                 .extracting(ProcessDefinitionResponse::getKey)
@@ -52,10 +55,11 @@ public class RestApiApplicationTest {
     }
 
     @Test
+    @WithMockUser("admin")
     public void testCmmnRestApiIntegrationNotFound() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/cmmn-api/cmmn-repository/case-definitions/does-not-exist";
 
-        ResponseEntity<String> response = restTemplate.getForEntity(processDefinitionsUrl, String.class);
+        ResponseEntity<String> response = templateWithBasicAuth().getForEntity(processDefinitionsUrl, String.class);
 
         BasicJsonTester jsonTester = new BasicJsonTester(getClass());
 
@@ -69,11 +73,13 @@ public class RestApiApplicationTest {
     }
 
     @Test
+    @WithMockUser("admin")
     public void testDmnRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/dmn-api/dmn-repository/deployments";
 
-        ResponseEntity<DataResponse<DmnDeploymentResponse>> response = restTemplate
-            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<DataResponse<DmnDeploymentResponse>>() {});
+        ResponseEntity<DataResponse<DmnDeploymentResponse>> response = templateWithBasicAuth()
+            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+			});
 
         assertThat(response.getStatusCode())
             .as("Status code")
@@ -84,12 +90,15 @@ public class RestApiApplicationTest {
             .isEmpty();
         assertThat(deployments.getTotal()).isZero();
     }
+
     @Test
+    @WithMockUser("admin")
     public void testIdmRestApiIntegration() {
         String processDefinitionsUrl = "http://localhost:" + serverPort + "/idm-api/groups";
 
-        ResponseEntity<DataResponse<GroupResponse>> response = restTemplate
-            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<DataResponse<GroupResponse>>() {});
+        ResponseEntity<DataResponse<GroupResponse>> response = templateWithBasicAuth()
+            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+			});
 
         assertThat(response.getStatusCode())
             .as("Status code")
@@ -104,12 +113,18 @@ public class RestApiApplicationTest {
         assertThat(groups.getTotal()).isEqualTo(1);
     }
 
+    private @NonNull TestRestTemplate templateWithBasicAuth() {
+        return restTemplate
+                .withBasicAuth("admin", "test");
+    }
+
     @Test
     public void testExternalJobRestApiIntegration() {
         String url = "http://localhost:" + serverPort + "/external-job-api/jobs";
 
-        ResponseEntity<DataResponse<JsonNode>> response = restTemplate
-                .exchange(url, HttpMethod.GET, null, new ParameterizedTypeReference<DataResponse<JsonNode>>() {});
+        ResponseEntity<DataResponse<JsonNode>> response = templateWithBasicAuth()
+                .exchange(url, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+				});
 
         assertThat(response.getStatusCode())
                 .as("Status code")
@@ -124,7 +139,7 @@ public class RestApiApplicationTest {
     public void testExternalJobRestApiIntegrationNotFound() {
         String url = "http://localhost:" + serverPort + "/external-job-api/jobs/does-not-exist";
 
-        ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+        ResponseEntity<String> response = templateWithBasicAuth().getForEntity(url, String.class);
 
         BasicJsonTester jsonTester = new BasicJsonTester(getClass());
 

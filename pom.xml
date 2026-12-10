@@ -9,7 +9,7 @@
 	</parent>
 	<groupId>io.github.crystal-processes</groupId>
 	<artifactId>crp-flowable-springboot-sample</artifactId>
-	<version>0.3.1</version>
+	<version>0.4.0-SNAPSHOT</version>
 	<name>crp-flowable-springboot-sample</name>
 	<description>A "sample" Spring boot application + Flowable application, to show the most common issues and propose
 		solutions.</description>
@@ -18,34 +18,13 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>17</java.version>
 		<flowable.version>8.0.0</flowable.version>
-		<crp-flowable-ex.version>0.0.12</crp-flowable-ex.version>
+		<crp-flowable-ex.version>0.0.13-SNAPSHOT</crp-flowable-ex.version>
 		<application.name>acme</application.name>
 	</properties>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<exclusions>
-				<exclusion>
-					<!-- [CVE-2023-6378] CWE-502: Deserialization of Untrusted Data -->
-					<groupId>ch.qos.logback</groupId>
-					<artifactId>logback-classic</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		<dependency>
-			<!-- vulnerability fix for version 1.4.11 -->
-			<groupId>ch.qos.logback</groupId>
-			<artifactId>logback-classic</artifactId>
-			<version>1.6.5</version>
-			<scope>compile</scope>
-		</dependency>
-		<dependency>
-			<!-- vulnerability fix for version 1.4.11 -->
-			<groupId>ch.qos.logback</groupId>
-			<artifactId>logback-core</artifactId>
-			<version>1.6.5</version>
-			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -54,6 +33,10 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-liquibase</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.integration</groupId>
+			<artifactId>spring-integration-mail</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.groovy</groupId>
@@ -65,7 +48,24 @@
 			<artifactId>groovy-jsr223</artifactId>
 			<version>4.0.33</version>
 		</dependency>
-
+		<dependency>
+			<groupId>io.github.crystal-processes</groupId>
+			<artifactId>crp-flowable-ai</artifactId>
+			<version>${crp-flowable-ex.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.github.crystal-processes</groupId>
+			<artifactId>crp-flowable-ui</artifactId>
+			<version>${crp-flowable-ex.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-openai</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.flowable</groupId>
 			<artifactId>flowable-spring-boot-starter-rest</artifactId>
@@ -143,7 +143,18 @@
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
-			<version>2.2.224</version>
+			<version>2.5.252</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.icegreen</groupId>
+			<artifactId>greenmail-junit5</artifactId>
+			<scope>test</scope>
+			<version>2.1.3</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
@@ -155,6 +166,13 @@
 				<groupId>org.apache.groovy</groupId>
 				<artifactId>groovy-bom</artifactId>
 				<version>4.0.33</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-bom</artifactId>
+				<version>2.0.1</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
