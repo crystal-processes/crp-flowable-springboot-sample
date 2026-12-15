@@ -1,7 +1,5 @@
 package org.crp.flowable.springboot.sample.ai
 
-import tools.jackson.databind.JsonNode
-import tools.jackson.databind.ObjectMapper
 import com.icegreen.greenmail.configuration.GreenMailConfiguration
 import com.icegreen.greenmail.junit5.GreenMailExtension
 import com.icegreen.greenmail.util.GreenMailUtil
@@ -21,6 +19,8 @@ import org.mockito.Mockito
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.converter.StructuredOutputConverter
 import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 
 import java.time.Duration
 
@@ -130,10 +130,6 @@ class AiMessageInputHandlerTest {
         )
 
     }
-    private static void setGreenMailUsers() {
-        greenMail.setUser('request@acme.com', 'acme', 'test')
-        greenMail.setUser('homer.simpson@localhost', 'homer.simson', 'test')
-    }
 
     private void configureChatClientMockAnswer(String answerFile) {
         ChatClient.CallResponseSpec response = Mockito.mock(ChatClient.CallResponseSpec)
@@ -142,6 +138,6 @@ class AiMessageInputHandlerTest {
         Mockito.when(request.system(anyString())).thenReturn(request)
         Mockito.when(request.user(anyString())).thenReturn(request)
         Mockito.when(request.call()).thenReturn(response)
-        Mockito.when(response.entity(any(StructuredOutputConverter.class))).thenReturn(objectMapper.readValue(Urls.create(answerFile), JsonNode.class))
+        Mockito.when(response.entity(any(StructuredOutputConverter.class))).thenReturn(objectMapper.readValue(answerFile.toURL().text, JsonNode.class))
     }
 }
