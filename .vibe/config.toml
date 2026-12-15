@@ -1,0 +1,66 @@
+file_watcher_for_autocomplete = false
+system_prompt_id = "crp-flowable-developer"
+applied_migrations = [
+    "bash_read_only_defaults_v1",
+]
+
+[[mcp_servers]]
+name = "crp-flowable-mcp"
+transport = "http"
+url = "http://localhost:8090/mcp"
+
+[mcp_servers.headers]
+Authorization = "Basic YWRtaW46dGVzdA=="
+
+[tools.read_file]
+allowlist = [
+    "../crp-flowable-ex/*",
+]
+
+[tools.bash]
+allowlist = [
+    "./mvnw",
+    "basename",
+    "cat",
+    "cd",
+    "comm",
+    "curl",
+    "cut",
+    "date",
+    "diff",
+    "dirname",
+    "du",
+    "echo",
+    "file",
+    "find",
+    "fmt",
+    "fold",
+    "grep",
+    "head",
+    "join",
+    "less",
+    "ls",
+    "md5sum",
+    "more",
+    "nl",
+    "od",
+    "paste",
+    "pwd",
+    "python3",
+    "readlink",
+    "sha1sum",
+    "sha256sum",
+    "shasum",
+    "sort",
+    "stat",
+    "sum",
+    "tac",
+    "tail",
+    "tr",
+    "uname",
+    "uniq",
+    "wc",
+    "which",
+    "xmllint",
+]
+

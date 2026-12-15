@@ -8,6 +8,7 @@
   * [JPA Variables](#jpa-variables)
   * [Variable Best Practices](#variable-best-practices)
 * [Process Instance Migration](#process-instance-migration)
+* [User Interface Integration](#user-interface-integration)
 <!-- TOC -->
 
 # About
@@ -73,3 +74,10 @@ Version 0.3.1 introduces **automated process instance migration** from JPA-based
 
 ## [JPA to Services Migration](docs/03_migration/01-jpa-to-services-migration.md)
 Automatically migrate existing process instances between architectural versions. The migration process `A001-migration.bpmn` runs automatically on application startup and transforms process variables from JPA entity references to service-based references, ensuring seamless upgrades between versions 0.3.0 and 0.3.1. Validation tests are available in the [crp-sample-upgrade-test](https://github.com/crystal-processes/crp-sample-upgrade-test) project (release-0.3.0 and release-0.3.1) via the `run_test-phase3.sh` script.
+
+# User Interface Integration
+
+Add a web-based user interface to your Flowable application using the **crp-flowable-ui** library.
+
+## [UI Application Integration](docs/04_UI/01-ui-integration.md)
+Include the crp-flowable-ui dependency and run the application. The library provides a pre-built UI that works on top of Flowable's public REST API.
