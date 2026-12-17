@@ -15,7 +15,7 @@
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
     </userTask>
-    <startEvent id="theStart" flowable:initiator="initiator" flowable:formFieldValidation="false">
+    <startEvent id="theStart" flowable:initiator="initiator" flowable:formFieldValidation="false" flowable:formKey="ExampleStartFormComponent.jsx">
       <extensionElements>
         <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
         <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>

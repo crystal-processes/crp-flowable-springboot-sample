@@ -113,6 +113,49 @@ public class RestApiApplicationTest {
         assertThat(groups.getTotal()).isEqualTo(1);
     }
 
+    @Test
+    public void testProcessDefinitionStartForm() throws Exception {
+        String processDefinitionsUrl = "http://localhost:" + serverPort + "/process-api/repository/process-definitions";
+
+        ResponseEntity<DataResponse<ProcessDefinitionResponse>> definitionsResponse = templateWithBasicAuth()
+            .exchange(processDefinitionsUrl, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+			});
+
+        assertThat(definitionsResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
+        DataResponse<ProcessDefinitionResponse> definitions = definitionsResponse.getBody();
+        assertThat(definitions).isNotNull();
+        ProcessDefinitionResponse helloWorld = definitions.getData().stream()
+            .filter(definition -> "P001-helloWorld".equals(definition.getKey()))
+            .findFirst()
+            .orElseThrow(() -> new AssertionError("P001-helloWorld process definition not found"));
+
+        String startFormUrl = "http://localhost:" + serverPort
+            + "/process-api/repository/process-definitions/" + helloWorld.getId() + "/start-form";
+
+        ResponseEntity<String> startFormResponse = templateWithBasicAuth().getForEntity(startFormUrl, String.class);
+
+        assertThat(startFormResponse.getStatusCode()).as("Status code").isEqualTo(HttpStatus.OK);
+        String expectedContent;
+        try (java.io.InputStream inputStream = getClass().getResourceAsStream("/ExampleStartFormComponent.jsx")) {
+            assertThat(inputStream).as("ExampleStartFormComponent.jsx must be on the classpath").isNotNull();
+            expectedContent = new String(inputStream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        assertThat(startFormResponse.getBody()).isEqualTo(expectedContent);
+    }
+
+    @Test
+    public void spaRoutesAreServedOnPageReload() {
+        // A full browser reload of an SPA route must return index.html (200), not 404,
+        // so the React app boots and renders the requested route client side.
+        for (String path : new String[]{"/app?tab=tasks", "/login"}) {
+            ResponseEntity<String> response = restTemplate.getForEntity(
+                "http://localhost:" + serverPort + path, String.class);
+
+            assertThat(response.getStatusCode()).as("Status code for " + path).isEqualTo(HttpStatus.OK);
+            assertThat(response.getBody()).as("Body for " + path).contains("<div id=\"root\">");
+        }
+    }
+
     private @NonNull TestRestTemplate templateWithBasicAuth() {
         return restTemplate
                 .withBasicAuth("admin", "test");
